@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройка Outline VPN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <style>
+        :root { --accent: #00d2ff; --bg: #0f172a; --card: #1e293b; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: white; display: flex; justify-content: center; padding: 20px; margin: 0; }
+        .card { max-width: 400px; width: 100%; background: var(--card); padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); }
+        h2 { text-align: center; color: var(--accent); margin-top: 0; }
+        .step { margin-bottom: 25px; background: rgba(255,255,255,0.03); padding: 15px; border-radius: 15px; }
+        .step-num { color: var(--accent); font-weight: bold; margin-right: 5px; }
+        
+        .dl-btn { display: block; background: #2d3748; color: white; padding: 10px; margin: 8px 0; text-decoration: none; border-radius: 8px; text-align: center; font-size: 14px; transition: 0.3s; }
+        .dl-btn:hover { background: #4a5568; }
+
+        .copy-box { background: #000; padding: 10px; border-radius: 10px; border: 1px dashed var(--accent); margin: 10px 0; display: none; overflow: hidden; }
+        .key-text { font-size: 10px; word-break: break-all; color: #94a3b8; display: block; margin-bottom: 10px; }
+        
+        .action-btn { width: 100%; padding: 15px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 16px; }
+        .copy-btn { background: var(--accent); color: #000; }
+        .go-btn { background: #48bb78; color: white; text-decoration: none; display: none; text-align: center; margin-top: 10px; }
+        
+        .instruction { font-size: 13px; color: #cbd5e1; margin-top: 10px; line-height: 1.4; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Настройка VPN</h2>
+
+    <!-- ШАГ 1: СКАЧАТЬ -->
+    <div class="step">
+        <span class="step-num">1.</span> Скачайте приложение:
+        <a href="https://apps.apple.com" class="dl-btn">iOS (App Store)</a>
+        <a href="https://play.google.com" class="dl-btn">Android (Google Play)</a>
+        <a href="https://s3.amazonaws.com" class="dl-btn">Windows (.exe)</a>
+    </div>
+
+    <!-- ШАГ 2: КОПИРОВАТЬ -->
+    <div class="step">
+        <span class="step-num">2.</span> Получите ключ доступа:
+        <button id="copyBtn" onclick="copyKey()" class="action-btn copy-btn">ДОБАВИТЬ ПОДПИСКУ</button>
+        
+        <div id="copyArea" class="copy-box">
+            <span class="key-text" id="keyContent">ss://YWVzLTI1Ni1nY206OHQyeGVlbVV0eXVpNHpBdg==@194.233.94.119:80#🇸🇬%20Сингапур%20@outlineOpenKey</span>
+            <div id="status" style="color: #48bb78; font-size: 12px; text-align: center;">✅ Ключ скопирован!</div>
+        </div>
+    </div>
+
+    <!-- ШАГ 3: ИНСТРУКЦИЯ И ПЕРЕХОД -->
+    <div id="finalStep" class="step" style="display:none; border: 1px solid #48bb78;">
+        <span class="step-num">3.</span> Активация:
+        <div class="instruction" id="instr">
+            1. Откройте приложение <b>Outline</b>.<br>
+            2. Нажмите <b>"Добавить сервер"</b> (или иконку +).<br>
+            3. Вставьте скопированный ключ в поле.<br>
+            4. Нажмите <b>"Добавить сервер"</b> и <b>"Подключиться"</b>.
+        </div>
+        <a href="outline://" class="action-btn go-btn" id="goLink">ПЕРЕЙТИ В ПРИЛОЖЕНИЕ</a>
+    </div>
+</div>
+
+<script>
+function copyKey() {
+    const key = document.getElementById('keyContent').innerText;
+    
+    // Магия копирования
+    navigator.clipboard.writeText(key).then(() => {
+        // Показываем скрытые элементы
+        document.getElementById('copyArea').style.display = 'block';
+        document.getElementById('finalStep').style.display = 'block';
+        document.getElementById('instr').style.display = 'block';
+        document.getElementById('goLink').style.display = 'block';
+        
+        // Меняем текст первой кнопки
+        document.getElementById('copyBtn').innerText = 'КЛЮЧ В БУФЕРЕ';
+        document.getElementById('copyBtn').style.opacity = '0.6';
+    });
+}
+</script>
+
+</body>
+</html>
+</html>
+
